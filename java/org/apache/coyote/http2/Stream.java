@@ -343,6 +343,7 @@ class Stream extends AbstractNonZeroStream implements HeaderEmitter {
                     return;
                 }
             }
+        }
 
         if (HTTP_CONNECTION_SPECIFIC_HEADERS.contains(name)) {
             throw new HpackException(sm.getString("stream.header.connection",
@@ -539,7 +540,7 @@ class Stream extends AbstractNonZeroStream implements HeaderEmitter {
         if (headerException == null) {
             return;
         }
-
+        handler.getHpackDecoder().setHeaderEmitter(Http2UpgradeHandler.HEADER_SINK);
         throw headerException;
     }
 
